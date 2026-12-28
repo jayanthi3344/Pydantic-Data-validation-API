@@ -10,6 +10,16 @@ app = FastAPI(
 )
 # Pydantic validation schema
 class StudentInput(BaseModel):
+# method with this validator:
+ @field_validator("name")
+ @classmethod
+ def check_name(cls, value):
+ if not fullmatch(r"[A-Za-z ]+", value):
+ raise ValueError(
+ "Name must contain only letters and spaces"
+ )
+ return value
+
  model_config = ConfigDict(
  str_strip_whitespace=True,
  extra="forbid"
@@ -63,18 +73,5 @@ def get_students():
  "total_students": len(students),
  "students": students
  }
-Important correction for the name rule: Pydantic v2 uses @field_validator for field-level custom validation. Add
-the import and validator shown below so the name rule is actually executed.
-# Add field_validator to the pydantic import:
-from pydantic import field_validator
-# Inside the StudentInput class, replace the validate_name
-# method with this validator:
- @field_validator("name")
- @classmethod
- def check_name(cls, value):
- if not fullmatch(r"[A-Za-z ]+", value):
- raise ValueError(
- "Name must contain only letters and spaces"
- )
- return value
+
 
