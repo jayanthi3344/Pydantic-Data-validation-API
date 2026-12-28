@@ -32,14 +32,14 @@ class StudentInput(BaseModel):
         raise ValueError(
              "Name must contain only letters and spaces"
           )
-      return value
+     return value
  # Field-level validation is implemented below.
  # Pydantic will also validate Field constraints.
 # Store registered students in memory for this demonstration.
 students = []
 @app.get("/")
 def home():
-    return {"message": "Student Registration API is running"} Pydantic Data Validation using FastAPI Page 3
+    return {"message": "Student Registration API is running"}
 @app.post("/students", status_code=status.HTTP_201_CREATED)
 def register_student(student: StudentInput):
  # Check for an already registered email.
