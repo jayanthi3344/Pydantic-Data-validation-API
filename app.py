@@ -3,15 +3,15 @@ from pydantic import BaseModel, Field, EmailStr, ConfigDict
 from typing import Literal
 from re import fullmatch
 app = FastAPI(
- title="Student Registration API",
- description="API with rigorous Pydantic validation",
- version="1.0"
+    title="Student Registration API",
+    description="API with rigorous Pydantic validation",
+    version="1.0"
 )
 # Pydantic validation schema
 class StudentInput(BaseModel):
- model_config = ConfigDict(
-     str_strip_whitespace=True,
-     extra="forbid"
+    model_config = ConfigDict(
+        str_strip_whitespace=True,
+        extra="forbid"
  )
  name: str = Field(
      min_length=2,
