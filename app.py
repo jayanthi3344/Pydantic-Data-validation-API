@@ -1,5 +1,6 @@
 from fastapi import FastAPI, HTTPException, status
 from pydantic import BaseModel, Field, EmailStr, ConfigDict
+from pydantic import field_validator
 from typing import Literal
 from re import fullmatch
 app = FastAPI(
